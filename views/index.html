@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timestamp Microservice - MAURO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .api-info {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .endpoint {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .endpoint strong {
+            color: #ffd700;
+        }
+
+        .test-section {
+            margin-top: 30px;
+        }
+
+        .test-button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            margin: 5px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .test-button {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⏰ MAURO</h1>
+        <p class="subtitle">Timestamp Microservice API</p>
+        
+        <div class="api-info">
+            <h2>📡 API Endpoints:</h2>
+            
+            <div class="endpoint">
+                <strong>GET /api/:date?</strong><br>
+                Convert dates to Unix timestamps and UTC strings
+            </div>
+            
+            <div class="endpoint">
+                <strong>Examples:</strong><br>
+                • <code>/api/</code> - Current timestamp<br>
+                • <code>/api/1451001600000</code> - Unix timestamp<br>
+                • <code>/api/2015-12-25</code> - Date string<br>
+                • <code>/api/December 25, 2015</code> - Natural language
+            </div>
+            
+            <div class="endpoint">
+                <strong>Response Format:</strong><br>
+                <code>{ "unix": 1451001600000, "utc": "Fri, 25 Dec 2015 00:00:00 GMT" }</code>
+            </div>
+            
+            <div class="endpoint">
+                <strong>Error Format:</strong><br>
+                <code>{ "error": "Invalid Date" }</code>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🧪 Test the API:</h3>
+            <a href="/api/" class="test-button">Current Time</a>
+            <a href="/api/1451001600000" class="test-button">Unix Example</a>
+            <a href="/api/2015-12-25" class="test-button">Date String</a>
+            <a href="/api/invalid-date" class="test-button">Invalid Date</a>
+        </div>
+        
+        <div class="footer">
+            <p>🚀 Built by <strong>MAURO</strong> for freeCodeCamp</p>
+            <p>💻 View source on GitHub</p>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.test-button');
+            buttons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    // Visual feedback when clicking API endpoints
+                    button.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        button.style.transform = '';
+                    }, 150);
+                });
+            });
+            
+            console.log('🚀 MAURO\'s Timestamp API Frontend Loaded!');
+        });
+    </script>
+</body>
+</html>
